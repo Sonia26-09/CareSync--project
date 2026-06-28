@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "speciality": "Dentist",
+    "pic": "https://randomuser.me/api/portraits/men/1.jpg",
+    "degree": "MDS in Dental",
+    "about": "Experienced dentist dedicated to providing high-quality dental care with a focus on patient comfort, oral health, and advanced treatment solutions. Committed to helping patients achieve healthy and confident smiles through personalized treatment plans.",
+    "experience": 1,
+    "available": true,
+    "fee": 100,
+    "icon": "fa-solid fa-teeth"
+  }
+]

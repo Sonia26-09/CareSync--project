@@ -1,0 +1,68 @@
+.navbar-container{
+overflow: visible;
+border-bottom:1px solid rgba(128,128);
+background-color: #fff;
+z-index:1;
+}
+
+.topbar-container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    background-color: #008080;
+    color:#fff;
+    font-weight:normal;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+button.btn-outline-success{
+    background-color: white;
+    color: black;
+    border-color:black ;
+}
+.navbar{
+    background-color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.nav-link{
+    font-weight:600;
+    margin-left: 20px;
+}
+
+.logo-section{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px 10px;
+}
+
+.brand-logo{
+    width:110px;
+    height:110px;
+    object-fit:cover;
+    border-radius:15px;
+}
+.brand-text{
+    margin-left:10px;
+}
+
+.brand-text h3{
+    margin:0;
+    font-size:42px;
+    font-weight:800;
+    color:black;
+}
+
+.brand-text p{
+    margin-top:4px;
+    font-size:12px;
+    color:#666;
+    font-weight:500;
+    white-space:nowrap;
+}
+
+.brand-logo:hover{
+    opacity:0.9;
+}

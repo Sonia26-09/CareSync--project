@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "address": "New York, USA",
+    "commentTitle": "Excellent Care",
+    "commentDescription": "The doctors were very professional and the staff was extremely helpful.",
+    "rating": 5,
+    "pic": "https://static.thenounproject.com/png/801397-200.png"
+  },
+  {
+    "id": 2,
+    "name": "Emily Smith",
+    "address": "London, UK",
+    "commentTitle": "Highly Recommended",
+    "commentDescription": "Quick appointment booking and outstanding healthcare service.",
+    "rating": 4,
+    "pic": "https://static.thenounproject.com/png/801397-200.png"
+  },
+  {
+    "id": 3,
+    "name": "Michael Johnson",
+    "address": "Toronto, Canada",
+    "commentTitle": "Great Experience",
+    "commentDescription": "Clean facilities, friendly staff, and excellent patient support.",
+    "rating": 5,
+    "pic": "https://static.thenounproject.com/png/801397-200.png"
+  }
+]

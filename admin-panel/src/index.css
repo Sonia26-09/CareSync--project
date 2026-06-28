@@ -1,0 +1,21 @@
+ .nav{
+    background-color: #000;
+    color:#fff;
+    margin-bottom: 30px;
+}
+
+.nav .nav-link{
+    color:#fff;
+
+}
+
+.nav .nav-link:hover {
+    background-color: blue;
+}
+
+.nav .nav-link.active {
+    background-color:black;
+    color: white ;
+    border-bottom:1px solid #000;
+} 
+
