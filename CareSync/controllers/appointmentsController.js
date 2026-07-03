@@ -1,6 +1,6 @@
 import userModel from "../models/userModel.js";
 import appointmentModel from "../models/appointmentsModel.js"; "../models/appointmentModel.js";
-
+import doctorModel from "../models/doctorModel.js";
 //create
 export const bookAppointment=async(req,res) =>{
     try{
@@ -46,7 +46,7 @@ export const getAllAppointments = async (req, res) => {
   success: true,
   message: "All Apointments",
   totalCount:appointments.length,
-  appointment,
+  appointments,
 });
     } catch (error) {
         console.log(error);
@@ -193,7 +193,7 @@ export const getUserAppointmentDetails =async (req,res)=>{
         message:"Please Provide Appointment ID"
       })
     }
-     const user =await userModel.findBy(id)
+     const user =await userModel.findById(id)
     
     if(!user){
       return res.status(404).send({

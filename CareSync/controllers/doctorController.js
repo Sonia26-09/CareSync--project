@@ -6,7 +6,7 @@ export const addDoctor = async (req, res) => {
   try {
     const {name,email,degree,fees,about,gender,phone,address,image,speciality,experience,dob,} = req.body;
 
-    if (!name ||!email ||!degree ||!fees ||!about ||!gender ||!phone ||!address ||!speciality ||!experience ||!dob) {
+    if (!name ||!email ||!degree ||!fees ||!about ||!gender ||!phone ||!address ||!speciality ||!experience) {
       return res.status(400).send({
         success: false,
         message: "Please Provide All Fields",
@@ -21,10 +21,7 @@ export const addDoctor = async (req, res) => {
         success:true,
         message:"Doctor Created",
         doctor,
-     })
-
-
-
+     });
     } catch (error) {
     console.log(error);
 

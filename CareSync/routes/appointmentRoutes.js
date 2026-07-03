@@ -5,7 +5,7 @@ import { bookAppointment, cancelAppointment, getAllAppointments, getAppointmentD
 const router = express.Router();
 
 // CREATE || POST
-router.post("/create", userAuth,isAdmin, bookAppointment);
+router.post("/create", userAuth, bookAppointment);
 
 // GET ALL || GET
 router.get("/get-all", userAuth,isAdmin, getAllAppointments);

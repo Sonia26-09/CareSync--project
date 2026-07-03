@@ -1,29 +1,42 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './Auth.css'
 import { NavLink, useNavigate } from "react-router";
+import { useDispatch,useSelector } from 'react-redux';
 import toast from 'react-hot-toast';
+import { reset } from '../../redux/slice/authSlice';
+import { login } from '../../redux/actions/authActions';
 const Login = () => {
     const[email,setemail]=useState('');
     const[password,setpassword]=useState('');
 
-const navigate=useNavigate()
+const dispatch=useDispatch();
+const navigate=useNavigate();
 
+const {error,success} =useSelector(state =>state.auth)
 
    const handleSubmit = (e) => {
       e.preventDefault();
+    if( !email || !password){
+    toast.error("Please fill all the fields");
+    return;
+  }
+  dispatch(login({ email, password }));
+};
 
-  try {
-    console.log("login", {name,email,password,});
-    toast.success("login successful");
-navigate("/user/profile");
-    setname("");
+useEffect(()=>{
+if(success){
+  toast.success("login successful");
+   navigate("/doctors");
     setemail("");
     setpassword("");
-  } catch (error) {
-    console.log(error);
+    dispatch(reset());
+}
+if(error){
+  console.log(error);
     toast.error(error)
-  }
-};
+}
+
+},[dispatch,error,success,navigate])
   return (
     <>
     <div className="auth-container">

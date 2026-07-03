@@ -12,8 +12,24 @@ import AllDoctors from './pages/Doctors/AllDoctors';
 import Appointment from './pages/Doctors/Appointment';
 import UserProfile from './pages/User/UserProfile';
 import MyAppointments from './pages/User/MyAppointments';
+import { useDispatch } from 'react-redux';
+import { useEffect } from 'react';
+import { reset } from './redux/slice/authSlice';
+import { getLoginUserDetails } from './redux/actions/authActions';
+import AppointmentDetails from './pages/User/AppointmentDetails';
+import ResetPassword from "./pages/User/ResetPassword";
 function App() {
+   const dispatch = useDispatch();
 
+  useEffect(()=>{
+   dispatch(reset());
+   const localData=localStorage.getItem('appData');
+   const appData = JSON.parse(localData);
+   if (appData) {
+    const id = appData?.user?._id;
+     dispatch(getLoginUserDetails(id));
+   }
+   }, [dispatch]);
   return (
     <>
     <Navbar/>
@@ -26,9 +42,11 @@ function App() {
          <Route path="/login" element={<Login />} />
          <Route path='/register' element={<Register />} />
          <Route path='/doctors' element={<AllDoctors />} />
-         <Route path='/appointments/:id' element={<Appointment />} />
+         <Route path='/doctors/:id' element={<Appointment />} />
           <Route path='/user/profile' element={<UserProfile />} />
        <Route path='/user/appointments' element={<MyAppointments />} />
+       <Route path='/user/appointments/:id' element={<AppointmentDetails />} />
+        <Route path='/user/reset-password/:id' element={<ResetPassword />} />
       </Routes>
     <Footer/>
     </>

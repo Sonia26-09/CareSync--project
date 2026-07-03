@@ -1,13 +1,22 @@
-import React from 'react'
+import React  from 'react'
 import toast from 'react-hot-toast';
+import { useDispatch } from 'react-redux';
 import { NavLink, useNavigate } from 'react-router-dom'
+import { logout } from '../../redux/slice/authSlice';
 
 const Menus = () => {
     const navigate = useNavigate();
+
+    const dispatch =useDispatch()
     const handleLogout =() =>{
+       dispatch(logout())
         toast.success('Logout Successfully');
+        localStorage.removeItem("appData");
         navigate("/");
-    }
+    };
+
+    
+
   return (
     <div className=" d-flex flex-column" >
          <ul className="nav d-flex flex-column justify-content-center" style={{minHeight:"100vh"}}>

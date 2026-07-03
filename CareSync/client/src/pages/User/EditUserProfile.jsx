@@ -1,27 +1,69 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
+import { useDispatch,useSelector } from "react-redux";
+import { useNavigate } from "react-router";
+import { getUserData } from "../../redux/actions/authActions";
+import { reset } from "../../redux/slice/authSlice";
+import toast from "react-hot-toast";
+import { updateUserData } from "../../redux/actions/authActions";
+import {getLoginUserDetails} from "../../redux/actions/authActions";
+
 
 const EditUserProfile = ({ isOpen, onClose }) => {
-  const [userData, setUserData] = useState({
-    name: "",
-    gender: "Female",
-    dob: "",
-    phone: "",
-    address: "",
-  });
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const [name, setName] = useState("");
+const [gender, setGender] = useState("");
+const [phone, setPhone] = useState("");
+const [dob, setDob] = useState("");
+const [address, setAddress] = useState("");
+const [image, setImage] = useState("");
+
+useEffect(() => {
+  dispatch(getUserData());
+}, [dispatch]);
+
+const { user, success, error } = useSelector(
+  (state) => state.auth
+);
+useEffect(() => {
+  if (user) {
+    setName(user?.name);
+    setPhone(user?.phone || "");
+    setGender(user?.gender || "");
+    setDob(user?.dob || "");
+    setAddress(user?.address || "");
+    setImage(user?.image || "");
+  }
+}, [user]);
+
+//handle Update
+const handleUpdate = (id) => {
+  const formData = new FormData();
+formData.append("image", image);
+formData.append("name", name);
+formData.append("phone", phone);
+formData.append("address", address);
+formData.append("gender", gender);
+dispatch(reset());
+dispatch(updateUserData({id, formData}));
+
+};
+
+useEffect(() => {
+  if (success) {
+    toast.success("User Updated");
+    dispatch(reset());
+    onClose();
+  }
+  if(error){
+    toast.error(error);
+  }
+}, [dispatch, success, error, onClose]);
+
 
   if (!isOpen) return null;
-
-  const handleChange = (e) => {
-    setUserData({
-      ...userData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = () => {
-    console.log(userData);
-    onClose();
-  };
 
   return (
     <>
@@ -47,7 +89,7 @@ const EditUserProfile = ({ isOpen, onClose }) => {
               {/* Profile Image */}
               <div className="text-center mb-3">
                 <img
-                  src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                 src={`data:image/jpeg;base64,${user?.image}`}
                   alt="profile"
                   width="100"
                   height="100"
@@ -59,6 +101,7 @@ const EditUserProfile = ({ isOpen, onClose }) => {
                 <input
                   type="file"
                   className="form-control"
+                  onChange={(e) => setImage(e.target.files[0])}
                 />
               </div>
 
@@ -68,8 +111,8 @@ const EditUserProfile = ({ isOpen, onClose }) => {
                   className="form-control"
                   placeholder="Name"
                   name="name"
-                  value={userData.name}
-                  onChange={handleChange}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                 />
               </div>
 
@@ -78,8 +121,8 @@ const EditUserProfile = ({ isOpen, onClose }) => {
                   <select
                     className="form-select"
                     name="gender"
-                    value={userData.gender}
-                    onChange={handleChange}
+                   value={gender}
+                   onChange={(e) => setGender(e.target.value)}
                   >
                     <option>Female</option>
                     <option>Male</option>
@@ -92,8 +135,8 @@ const EditUserProfile = ({ isOpen, onClose }) => {
                     type="date"
                     className="form-control"
                     name="dob"
-                    value={userData.dob}
-                    onChange={handleChange}
+                    value={dob}
+                    onChange={(e) => setDob(e.target.value)}
                   />
                 </div>
               </div>
@@ -104,8 +147,8 @@ const EditUserProfile = ({ isOpen, onClose }) => {
                   className="form-control"
                   placeholder="Phone"
                   name="phone"
-                  value={userData.phone}
-                  onChange={handleChange}
+                 value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                 />
               </div>
 
@@ -115,8 +158,8 @@ const EditUserProfile = ({ isOpen, onClose }) => {
                   className="form-control"
                   placeholder="Address"
                   name="address"
-                  value={userData.address}
-                  onChange={handleChange}
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
                 />
               </div>
             </div>
@@ -133,7 +176,7 @@ const EditUserProfile = ({ isOpen, onClose }) => {
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={handleSubmit}
+                onClick={()=>handleUpdate(user?._id)}
               >
                 Save Changes
               </button>

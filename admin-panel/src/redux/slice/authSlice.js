@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { getUserData, loadToken, login } from "../actions/authActions";
 
 const authSlice = createSlice({
   name: "auth",
@@ -9,8 +10,48 @@ const authSlice = createSlice({
     token: null,
     error: null,
   },
-  reducers: {},
-  // extraReducers: (builder) => {}
+  reducers: {
+    reset:(state) =>{
+      state.error= null;
+      state.success= false;
+    },
+    logout:(state)=>{
+      state.user=null;
+      state.token=null;
+    }
+
+    
+  },
+   extraReducers: (builder) => {
+    builder
+    //login
+    .addCase(login.pending,(state) =>{
+    state.loading=true;
+    state.error=null;
+    })
+    .addCase(login.fulfilled,(state,action)=>{
+       state.loading=false;
+       state.success=true;
+       state.user=action.payload.user
+       state.token =action.payload.token
+    })
+    .addCase(login.rejected,(state,action) =>{
+      state.loading=false
+      state.error=action.payload;
+    })
+
+   
+
+//load toaken
+    .addCase(loadToken.fulfilled,(state,action) => {
+      state.token=action.payload
+    })
+//get user data
+    .addCase(getUserData.fulfilled,(state,action) =>{
+      state.user=action.payload;
+    })
+   }
 });
 
+export const {reset,logout}=authSlice.actions
 export default authSlice.reducer;

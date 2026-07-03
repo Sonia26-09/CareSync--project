@@ -13,7 +13,7 @@ router.post('/add',userAuth,isAdmin,upload.single('image'),addDoctor)
 router.get('/get-all',getAllDoctor);
 
 //GET DOCTOR DETAILS || GET
-router.get('/get-details',getDoctorDetails);
+router.get('/get-details/:id',getDoctorDetails);
 
 //UPDATE DOCTOR || PATCH
 router.patch("/update/:id",userAuth,isAdmin,upload.single('image'),updateDoctor);
